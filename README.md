@@ -1,0 +1,107 @@
+# Evaluasi Kinerja Metode LIME dan Gamma Correction dalam Peningkatan Kualitas Citra Pencahayaan Rendah
+
+> 🚧 **Status: Dalam pengerjaan.** Modul Gamma Correction ✅ selesai, modul LIME ⏳ menyusul (dikerjakan anggota kelompok).
+
+Final Project — Pengolahan Citra Digital (PCD)
+Kelas A, Kelompok 5 — Informatika, Universitas Sebelas Maret.
+
+## Anggota Kelompok
+
+| NIM | Nama |
+|---|---|
+| L0124147 | Andradhi Bondan |
+| L0124131 | Jauhar Mufid |
+| L0124156 | Salman Abdussalam |
+| — | Argya Seno |
+
+## Deskripsi
+
+Proyek ini membandingkan dua metode peningkatan kualitas citra low-light yang
+berbasis matematika (non deep learning):
+
+1. **LIME** — Low-Light Image Enhancement via Illumination Map Estimation.
+2. **Gamma Correction** — transformasi intensitas `s = c · (r/255)^γ`.
+
+Kualitas hasil diukur dengan metrik **PSNR** (Peak Signal-to-Noise Ratio) dan
+**SSIM** (Structural Similarity Index Measure) terhadap citra *ground truth*.
+
+## Dataset
+
+Menggunakan dataset **LOL (LOw-Light)** — Soumik Rakshit:
+
+- URL: https://www.kaggle.com/datasets/soumikrakshit/lol-dataset
+- Struktur:
+  - `our485/` : 485 pasang citra (low/high) untuk training — **tidak di-commit**,
+    silakan unduh manual dan letakkan di `dataset/our485/`.
+  - `eval15/` : 15 pasang citra (low/high) untuk evaluasi — disertakan di repo.
+
+> Pastikan struktur akhir menjadi:
+> ```
+> dataset/
+> ├── eval15/
+> │   ├── low/    (15 file .png)
+> │   └── high/   (15 file .png)
+> └── our485/
+>     ├── low/    (485 file .png, dari Kaggle)
+>     └── high/   (485 file .png, dari Kaggle)
+> ```
+
+## Instalasi
+
+```bash
+pip install -r requirements.txt
+```
+
+## Struktur Proyek
+
+```
+PCD-LIME-GammaCorrection/
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── dataset/
+│   └── eval15/            (low + high)
+├── src/
+│   ├── dataset.py         # loader & validasi pasangan low-high
+│   ├── metrics.py         # fungsi PSNR & SSIM (dipakai semua modul)
+│   ├── gamma_correction.py# metode gamma correction + evaluasi  ✅ selesai
+│   ├── lime.py            # metode LIME + evaluasi                ⏳ menyusul
+│   ├── experiment.py      # gabungkan semua hasil jadi ringkasan   ⏳ menyusul
+│   └── visualize.py       # plot perbandingan untuk paper/PPT      ⏳ menyusul
+└── results/
+    ├── gamma_results.csv
+    └── lime_results.csv
+```
+
+## Cara Menjalankan
+
+```bash
+# 1) Gamma correction + evaluasi PSNR/SSIM
+python src/gamma_correction.py
+
+# 2) LIME + evaluasi PSNR/SSIM (menyusul)
+python src/lime.py
+
+# 3) Gabungkan hasil & cetak ringkasan perbandingan (menyusul)
+python src/experiment.py
+
+# 4) Visualisasi perbandingan citra (menyusul)
+python src/visualize.py
+```
+
+## Pembagian Tugas
+
+| Anggota | Modul |
+|---|---|
+| Andradhi Bondan | `src/gamma_correction.py` |
+| Jauhar Mufid | `src/lime.py` |
+| Salman Abdussalam | `src/metrics.py`, `src/experiment.py` |
+| Argya Seno | `src/dataset.py`, `src/visualize.py`, setup repo |
+
+## Hasil Sementara
+
+| Metode | PSNR rata-rata (dB) | SSIM rata-rata |
+|---|---|---|
+| Tanpa enhancement (baseline) | 7.7733 | 0.1914 |
+| Gamma Correction (γ=0.3) | 16.6408 | 0.6414 |
+| LIME | _(menunggu)_ | _(menunggu)_ |
