@@ -12,7 +12,7 @@ Kelas A, Kelompok 5 — Informatika, Universitas Sebelas Maret.
 | L0124147 | Andradhi Bondan |
 | L0124131 | Jauhar Mufid |
 | L0124156 | Salman Abdussalam |
-| — | Argya Seno |
+| L0124004 | Argya Seno |
 
 ## Deskripsi
 
