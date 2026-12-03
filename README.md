@@ -85,9 +85,32 @@ python src/lime.py
 # 3) Gabungkan hasil & cetak ringkasan perbandingan (menyusul)
 python src/experiment.py
 
-# 4) Visualisasi perbandingan citra (menyusul)
+# 4) Visualisasi perbandingan citra
 python src/visualize.py
 ```
+
+## Kontrak Fungsi Antar Modul
+
+Nama fungsi berikut adalah KESEPAKATAN TIM — wajib dipakai supaya modul saling
+tersambung tanpa bentrok.
+
+```python
+# dataset.py (Argya)
+def load_pairs(split="eval15"): ...   # -> list[dict]: {"name", "low", "high"}
+
+# metrics.py (Salman)
+def psnr(img1, img2): ...             # -> float (dB)
+def ssim(img1, img2): ...             # -> float (0-1)
+
+# gamma_correction.py (Andradhi)
+def gamma_correct(img, gamma, c=255.0): ...   # -> ndarray uint8
+
+# lime.py (Jauhar)  — NAMA WAJIB: enhance_lime
+def enhance_lime(img): ...            # -> ndarray uint8 RGB hasil enhancement
+```
+
+> ⚠️ **PENTING:** `visualize.py` (Argya) memanggil `from lime import enhance_lime`.
+> Jauhar harus menulis fungsi dengan nama persis **`enhance_lime(img)`**.
 
 ## Pembagian Tugas
 
