@@ -70,11 +70,15 @@ def list_image_names(split="eval15"):
 
 
 def _read_rgb(path):
-    """Baca citra dan konversi BGR (OpenCV) -> RGB."""
+    """Baca citra dan konversi BGR (OpenCV) -> RGB.
+
+    Catatan: cv2.imread hanya dipakai untuk I/O (membaca file), bukan untuk
+    metode pengolahan citra. Konversi kanal BGR->RGB dilakukan murni numpy.
+    """
     img = cv2.imread(path)
     if img is None:
         raise IOError(f"Gagal membaca citra: {path}")
-    return cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+    return img[:, :, ::-1].copy()  # BGR -> RGB, murni numpy
 
 
 def load_pairs(split="eval15"):
