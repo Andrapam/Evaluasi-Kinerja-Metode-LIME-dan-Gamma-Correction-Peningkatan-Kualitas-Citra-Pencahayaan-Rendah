@@ -37,7 +37,8 @@ def get_dataset_dir():
     Prioritas:
       1. Environment variable LOL_DATASET (jika di-set).
       2. Lokasi default: ../archive/lol_dataset (relatif terhadap folder proyek).
-      3. Lokasi fallback: dataset/lol_dataset di dalam folder proyek.
+      3. Lokasi proyek: dataset/lol_dataset di dalam folder proyek (jika ada).
+      4. Lokasi fallback: dataset/ di dalam folder proyek (struktur repo).
     """
     if os.environ.get("LOL_DATASET"):
         return os.environ["LOL_DATASET"]
@@ -46,8 +47,11 @@ def get_dataset_dir():
     if os.path.isdir(default):
         return default
 
-    fallback = os.path.join(PROJECT_DIR, "dataset", "lol_dataset")
-    return fallback
+    nested = os.path.join(PROJECT_DIR, "dataset", "lol_dataset")
+    if os.path.isdir(nested):
+        return nested
+
+    return os.path.join(PROJECT_DIR, "dataset")
 
 
 def list_image_names(split="eval15"):
