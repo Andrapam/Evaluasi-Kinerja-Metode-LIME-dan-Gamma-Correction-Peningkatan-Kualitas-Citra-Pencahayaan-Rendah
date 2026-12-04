@@ -1,6 +1,6 @@
 # Evaluasi Kinerja Metode LIME dan Gamma Correction dalam Peningkatan Kualitas Citra Pencahayaan Rendah
 
-> 🚧 **Status: Dalam pengerjaan.** Modul Gamma Correction ✅ selesai, modul LIME ⏳ menyusul (dikerjakan anggota kelompok).
+> ✅ **Status: Selesai.** Semua modul (Gamma Correction, LIME, PSNR/SSIM, ringkasan, visualisasi) sudah diimplementasikan dan berjalan.
 
 Final Project — Pengolahan Citra Digital (PCD)
 Kelas A, Kelompok 5 — Informatika, Universitas Sebelas Maret.
@@ -62,15 +62,17 @@ PCD-LIME-GammaCorrection/
 ├── dataset/
 │   └── eval15/            (low + high)
 ├── src/
-│   ├── dataset.py         # loader & validasi pasangan low-high
-│   ├── metrics.py         # fungsi PSNR & SSIM (dipakai semua modul)
-│   ├── gamma_correction.py# metode gamma correction + evaluasi  ✅ selesai
-│   ├── lime.py            # metode LIME + evaluasi                ⏳ menyusul
-│   ├── experiment.py      # gabungkan semua hasil jadi ringkasan   ⏳ menyusul
-│   └── visualize.py       # plot perbandingan untuk paper/PPT      ⏳ menyusul
+│   ├── dataset.py         # loader & validasi pasangan low-high     ✅
+│   ├── metrics.py         # fungsi PSNR & SSIM (dipakai semua modul) ✅
+│   ├── gamma_correction.py# metode gamma correction + evaluasi      ✅
+│   ├── lime.py            # metode LIME + evaluasi                  ✅
+│   ├── experiment.py      # gabungkan semua hasil jadi ringkasan    ✅
+│   └── visualize.py       # plot perbandingan untuk paper/PPT       ✅
 └── results/
     ├── gamma_results.csv
-    └── lime_results.csv
+    ├── lime_results.csv
+    ├── summary.csv
+    └── comparison_plot.png
 ```
 
 ## Cara Menjalankan
@@ -79,10 +81,10 @@ PCD-LIME-GammaCorrection/
 # 1) Gamma correction + evaluasi PSNR/SSIM
 python src/gamma_correction.py
 
-# 2) LIME + evaluasi PSNR/SSIM (menyusul)
+# 2) LIME + evaluasi PSNR/SSIM
 python src/lime.py
 
-# 3) Gabungkan hasil & cetak ringkasan perbandingan (menyusul)
+# 3) Gabungkan hasil & cetak ringkasan perbandingan
 python src/experiment.py
 
 # 4) Visualisasi perbandingan citra
@@ -121,10 +123,17 @@ def enhance_lime(img): ...            # -> ndarray uint8 RGB hasil enhancement
 | Salman Abdussalam | `src/metrics.py`, `src/experiment.py` |
 | Argya Seno | `src/dataset.py`, `src/visualize.py`, setup repo |
 
-## Hasil Sementara
+## Hasil
+
+Evaluasi pada 15 citra `eval15` (dataset LOL):
 
 | Metode | PSNR rata-rata (dB) | SSIM rata-rata |
 |---|---|---|
-| Tanpa enhancement (baseline) | 7.7733 | 0.1914 |
-| Gamma Correction (γ=0.3) | 16.6408 | 0.6414 |
-| LIME | _(menunggu)_ | _(menunggu)_ |
+| Tanpa enhancement (baseline) | 7.7733 | 0.1917 |
+| Gamma Correction (γ=0.3) | 16.6408 | 0.6406 |
+| LIME | 17.0245 | 0.4446 |
+
+> **Temuan utama:** tidak ada pemenang mutlak.
+> - **LIME unggul di PSNR** (17.02 vs 16.64 dB) — lebih akurat secara angka/piksel.
+> - **Gamma Correction unggul di SSIM** (0.6406 vs 0.4446) — struktur citra lebih terjaga.
+> - LIME memperkuat noise di area gelap (membagi dengan illumination map kecil), sehingga SSIM-nya turun meski lebih terang.

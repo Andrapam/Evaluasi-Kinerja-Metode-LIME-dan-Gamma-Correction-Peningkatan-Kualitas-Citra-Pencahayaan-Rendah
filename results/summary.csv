@@ -1,0 +1,4 @@
+metode,psnr,ssim
+Baseline,7.7733,0.1917
+Gamma (gamma=0.3),16.6408,0.6406
+LIME,17.0245,0.4446
